@@ -1,0 +1,74 @@
+# =========================
+# Root .gitignore for:
+# Angular -> frontend_ai
+# Spring Boot -> Ai_resumer
+# =========================
+
+# -------------------------
+# General
+# -------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+*.iml
+
+# -------------------------
+# Angular (frontend_ai)
+# -------------------------
+frontend_ai/node_modules/
+frontend_ai/dist/
+frontend_ai/.angular/
+frontend_ai/coverage/
+frontend_ai/.sass-cache/
+frontend_ai/.cache/
+frontend_ai/npm-debug.log*
+frontend_ai/yarn-debug.log*
+frontend_ai/yarn-error.log*
+frontend_ai/package-lock.json
+frontend_ai/.env
+
+# Angular build artifacts
+frontend_ai/src/environments/environment*.ts
+
+# -------------------------
+# Spring Boot (Ai_resumer)
+# -------------------------
+Ai_resumer/target/
+Ai_resumer/.mvn/wrapper/maven-wrapper.jar
+Ai_resumer/.idea/
+Ai_resumer/.classpath
+Ai_resumer/.project
+Ai_resumer/.settings/
+Ai_resumer/*.log
+
+# Maven
+Ai_resumer/.mvn/
+Ai_resumer/mvnw.cmd
+Ai_resumer/mvnw
+
+# Application secrets
+Ai_resumer/src/main/resources/application-local.properties
+Ai_resumer/src/main/resources/application-secret.properties
+
+# Database files
+Ai_resumer/*.db
+Ai_resumer/*.mv.db
+Ai_resumer/*.trace.db
+
+# -------------------------
+# Java
+# -------------------------
+*.class
+*.jar
+*.war
+*.ear
+
+# -------------------------
+# OS / Editor
+# -------------------------
+*.bak
+*.orig

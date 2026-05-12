@@ -1,0 +1,91 @@
+<div class="app-container">
+  <header class="navbar">
+    <div class="logo">
+      <span class="icon">✨</span>
+      <h1>AI Resumer</h1>
+    </div>
+    <p class="subtitle">Extract and summarize documents instantly.</p>
+  </header>
+
+  <main class="main-content">
+
+    <div class="upload-section glass-panel">
+      <h2>Upload PDF Document</h2>
+
+      <div
+        class="drop-zone"
+        [class.active]="selectedFile"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)">
+
+        <div class="upload-icon">📄</div>
+
+        <p *ngIf="!selectedFile">Drag and drop your PDF here or</p>
+        <p *ngIf="selectedFile" class="file-name">{{ selectedFile.name }}</p>
+
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="application/pdf" hidden>
+
+        <button class="btn-primary" (click)="fileInput.click()" *ngIf="!selectedFile">
+          Browse File
+        </button>
+      </div>
+
+      <div class="error-message" *ngIf="error">{{ error }}</div>
+
+      <button
+        class="btn-submit"
+        [disabled]="!selectedFile || loading"
+        (click)="onUpload()">
+        <span *ngIf="!loading">Generate Summary</span>
+        <span *ngIf="loading" class="spinner"></span>
+        <span *ngIf="loading">Processing...</span>
+      </button>
+    </div>
+
+    <!-- Latest Summary Result -->
+    <div class="result-section glass-panel fade-in" *ngIf="latestSummary">
+      <div class="result-header">
+        <h3>Summary Result</h3>
+        <span class="badge">{{ latestSummary.originalFileName }}</span>
+      </div>
+
+      <div class="content-box">
+        <h4>AI Summary</h4>
+        <p class="summary-text">{{ latestSummary.aiSummary }}</p>
+      </div>
+
+      <div class="content-box extracted-box">
+        <h4>Extracted Text Snippet</h4>
+        <p class="extracted-text">{{ latestSummary.extractedContent | slice:0:300 }}...</p>
+      </div>
+    </div>
+
+    <!-- History Section -->
+
+
+    <div class="history-section">
+      <h3>Recent Summaries</h3>
+
+      @if (summaries().length > 0) {
+
+        @for (summary of summaries(); track $index) {
+          <div style="margin-bottom: 20px" class="history-card glass-panel">
+            <div class="card-header">
+              <span class="file-title">{{ summary.originalFileName }}</span>
+              <span class="date">{{ summary.createdAt | date:'short' }}</span>
+            </div>
+
+            <p class="card-summary">
+              {{ summary.aiSummary | slice:0:100 }}...
+            </p>
+
+            <button class="btn-secondary" (click)="latestSummary = summary">
+              View Details
+            </button>
+          </div>
+        }
+
+      } @else {
+        <p>No summaries found.</p>
+      }
+    </div>
